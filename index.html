@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dreamville — A little world of your own</title>
+<meta name="description" content="Welcome to Dreamville, a little animated town built for its residents.">
+<style>
+:root{--sky1:#87c9e9;--sky2:#d9f1f4;--ink:#23334a;--grass:#83bf83;--grass2:#65a96f;--road:#606d7a;--panel:#fffaf0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;background:#f8f5ed}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px clamp(18px,5vw,70px);background:#fffaf0;position:relative;z-index:5}
+.logo{font-weight:900;font-size:1.5rem;letter-spacing:.03em}.logo span{color:#e68a67}
+nav{display:flex;gap:20px;align-items:center}nav a{color:inherit;text-decoration:none;font-weight:700;font-size:.95rem}
+.btn{border:0;border-radius:999px;padding:12px 19px;background:#ef9875;color:#2d3344;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}
+.hero{min-height:660px;position:relative;overflow:hidden;background:linear-gradient(var(--sky1),var(--sky2) 68%,#b5dcae 68%);isolation:isolate}
+.hero-copy{position:relative;z-index:3;text-align:center;padding:65px 18px 0}.eyebrow{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;font-weight:900;color:#416b80}
+h1{font-size:clamp(3rem,8vw,6.7rem);line-height:.95;margin:14px 0;color:#263b55;letter-spacing:-.055em}
+.hero-copy p{font-size:1.1rem;max-width:560px;margin:18px auto 25px;line-height:1.6}
+.sun{position:absolute;width:95px;height:95px;border-radius:50%;background:#ffe59a;right:12%;top:65px;box-shadow:0 0 0 18px #ffe59a33;animation:pulse 5s ease-in-out infinite}
+.cloud{position:absolute;width:130px;height:38px;background:#fff9;border-radius:40px;top:180px;animation:drift 28s linear infinite}
+.cloud:before,.cloud:after{content:"";position:absolute;background:inherit;border-radius:50%}.cloud:before{width:52px;height:52px;left:20px;top:-25px}.cloud:after{width:65px;height:65px;right:18px;top:-35px}
+.c2{top:280px;left:-160px;transform:scale(.75);animation-duration:38s;animation-delay:-14s}.c1{left:-150px}
+.hills{position:absolute;bottom:175px;width:120%;height:210px;left:-10%;background:#9bcf9b;border-radius:50% 50% 0 0/70% 70% 0 0;z-index:0}
+.hills:after{content:"";position:absolute;right:-5%;top:45px;width:65%;height:180px;background:#82bd8c;border-radius:50% 50% 0 0/70% 70% 0 0}
+.town{position:absolute;z-index:2;bottom:125px;left:0;width:100%;height:260px;display:flex;align-items:flex-end;justify-content:center;gap:clamp(4px,2vw,24px);padding:0 3vw}
+.building{position:relative;width:clamp(70px,12vw,145px);height:var(--h);background:var(--c);border:4px solid #34495e;border-bottom:0;border-radius:8px 8px 0 0;box-shadow:7px 7px 0 #34495e22}
+.building:before{content:"";position:absolute;left:-10px;right:-10px;top:-22px;height:25px;background:var(--roof);clip-path:polygon(50% 0,100% 100%,0 100%);border-bottom:4px solid #34495e}
+.windows{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:25px 13px}.windows i{height:27px;background:#ffe7a7;border:3px solid #34495e;border-radius:5px}
+.door{position:absolute;bottom:0;left:calc(50% - 16px);width:32px;height:52px;background:#a96f54;border:3px solid #34495e;border-bottom:0;border-radius:8px 8px 0 0}
+.b1{--h:145px;--c:#f4c58c;--roof:#e68d6f}.b2{--h:205px;--c:#b8d7d0;--roof:#688e9d}.b3{--h:170px;--c:#e6b7c8;--roof:#b77d9a}.b4{--h:225px;--c:#f0d98c;--roof:#d99c55}.b5{--h:150px;--c:#b7c8e6;--roof:#7e91bd}
+.road{position:absolute;z-index:3;bottom:0;height:130px;width:100%;background:var(--road);border-top:8px solid #e9e0c5}
+.road:after{content:"";position:absolute;top:58px;left:0;width:100%;border-top:5px dashed #f8edc9}
+.avatar{position:absolute;z-index:4;bottom:105px;width:38px;height:65px;animation:bob 2.3s ease-in-out infinite}
+.avatar .head{width:28px;height:28px;background:#f3c5a1;border:3px solid #34495e;border-radius:50%;margin:auto;position:relative}
+.avatar .body{width:34px;height:34px;background:var(--shirt);border:3px solid #34495e;border-radius:12px 12px 5px 5px;margin:-1px auto 0}
+.avatar.a1{left:19%;--shirt:#ed8b78}.avatar.a2{right:20%;--shirt:#8e9ed5;animation-delay:-1s}
+.avatar:after{content:"";position:absolute;bottom:0;left:6px;width:8px;height:14px;background:#34495e;border-radius:5px;box-shadow:17px 0 #34495e}
+section.content{padding:75px 20px;text-align:center}.content h2{font-size:clamp(2rem,5vw,3.4rem);margin:0 0 12px;letter-spacing:-.04em}.content>p{max-width:650px;margin:0 auto 32px;line-height:1.65;color:#5c6878}
+.features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:950px;margin:auto;text-align:left}
+.feature{background:white;padding:24px;border-radius:22px;box-shadow:0 10px 30px #273b4c0d}.feature .emoji{font-size:2rem}.feature h3{margin:10px 0 7px}.feature p{margin:0;color:#647184;line-height:1.5}
+.join{background:#e7f0e5;padding:65px 20px}.join-card{max-width:620px;margin:auto;background:#fffaf0;border-radius:26px;padding:clamp(22px,5vw,42px);box-shadow:0 15px 40px #23334a12;text-align:left}
+label{display:block;font-weight:800;margin:15px 0 7px}input,textarea{width:100%;padding:13px 14px;border:2px solid #d8e0df;border-radius:12px;font:inherit;background:white}textarea{min-height:95px;resize:vertical}
+.note{font-size:.88rem;color:#687486;line-height:1.5}.status{margin-top:14px;font-weight:800;min-height:24px}
+footer{text-align:center;padding:25px;background:#263b55;color:#f9f2df}
+@keyframes drift{from{transform:translateX(-180px)}to{transform:translateX(calc(100vw + 200px))}}@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@media(max-width:650px){nav{gap:10px}nav a{font-size:.8rem}.features{grid-template-columns:1fr}.hero{min-height:600px}.town{gap:5px;bottom:125px}.building{border-width:3px}.windows{gap:7px;padding:18px 8px}.windows i{height:20px}.b2,.b4{--h:180px}.road{height:120px}.avatar.a1{left:10%}.avatar.a2{right:10%}}
+</style>
+</head>
+<body>
+<header><div class="logo">dream<span>ville</span> ✦</div><nav><a href="#town">Explore</a><a href="#residents">Residents</a><a class="btn" href="#join">Join the town</a></nav></header>
+<main>
+<section class="hero" id="town">
+ <div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div>
+ <div class="hero-copy"><div class="eyebrow">A tiny world with room for everyone</div><h1>Welcome to<br>Dreamville.</h1><p>A little animated town where your people, places and stories can come together.</p><a class="btn" href="#residents">Take a look around ↓</a></div>
+ <div class="hills"></div>
+ <div class="town" aria-label="Illustrated animated town">
+  <div class="building b1"><div class="windows"><i></i><i></i><i></i><i></i></div><div class="door"></div></div>
+  <div class="building b2"><div class="windows"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="door"></div></div>
+  <div class="building b3"><div class="windows"><i></i><i></i><i></i><i></i></div><div class="door"></div></div>
+  <div class="building b4"><div class="windows"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="door"></div></div>
+  <div class="building b5"><div class="windows"><i></i><i></i><i></i><i></i></div><div class="door"></div></div>
+ </div>
+ <div class="avatar a1"><div class="head"></div><div class="body"></div></div><div class="avatar a2"><div class="head"></div><div class="body"></div></div>
+ <div class="road"></div>
+</section>
+<section class="content" id="residents"><h2>Your town. Your people.</h2><p>Dreamville is designed to grow into a shared little world, with unique residents, custom avatars and places to explore.</p>
+ <div class="features">
+  <article class="feature"><div class="emoji">🏡</div><h3>Little places</h3><p>Give every corner of town its own personality, from cosy homes to community spots.</p></article>
+  <article class="feature"><div class="emoji">🧑‍🎨</div><h3>Custom residents</h3><p>Request a place in town and, once approved, receive your own avatar.</p></article>
+  <article class="feature"><div class="emoji">🎬</div><h3>Your videos</h3><p>Add your own video clips to bring the town scene to life in a future update.</p></article>
+ </div>
+</section>
+<section class="join" id="join"><div class="join-card"><div class="eyebrow">Become part of the story</div><h2 style="margin:8px 0 5px">Request a resident spot</h2><p class="note">Leave a username and a short note. This first version is a visual prototype: it does not send or save requests yet.</p>
+ <form id="requestForm"><label for="username">Your username</label><input id="username" name="username" maxlength="24" required placeholder="e.g. starryday"><label for="message">A little note (optional)</label><textarea id="message" name="message" maxlength="180" placeholder="Tell the town owner what kind of avatar you imagine..."></textarea><button class="btn" style="margin-top:18px" type="submit">Preview my request</button><div class="status" id="status" role="status"></div></form>
+ <p class="note">Please don't include your real name, address, phone number or other private information.</p>
+</div></section>
+</main><footer>✦ Dreamville · A little world of your own ✦</footer>
+<script>
+document.getElementById('requestForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const name=document.getElementById('username').value.trim();
+ if(!name){return;}
+ document.getElementById('status').textContent='Thanks, @'+name+'! This is only a preview for now — requests are not being sent or stored yet.';
+});
+</script>
+</body></html>
